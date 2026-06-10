@@ -1,0 +1,8 @@
+{
+  "name": "Remix: 诗词明信片集（1.0）",
+  "description": "生成带拼音的精美古诗词分享卡片",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
