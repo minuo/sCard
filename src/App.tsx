@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import { Download, LayoutTemplate, Droplet, BookOpen, Settings2, ChevronLeft, ChevronRight, Search, Printer } from 'lucide-react';
 import * as htmlToImage from 'html-to-image';
 import { poems as poemsTang } from './data';
-import { poems as poemsSysx } from '../data_sysx';
+import { poems as poemsSysx } from './data_sysx';
 import { CardConfig, Poem, ThemeName } from './types';
 import { PoetryCard } from './components/PoetryCard';
 import { cn } from './lib/utils';
@@ -144,7 +144,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900 font-sans flex flex-col md:flex-row">
       {/* Sidebar Controls */}
-      <aside className="w-full md:w-80 bg-white border-r border-gray-200 flex flex-col h-auto md:h-screen shrink-0 sticky top-0 overflow-y-auto z-20">
+      <aside className="w-full md:w-80 bg-white border-r border-gray-200 flex flex-col h-auto md:h-screen shrink-0 sticky top-0 overflow-y-auto z-20 no-print">
         <div className="p-6 border-b border-gray-100 flex items-center justify-between">
           <h1 className="text-xl font-bold flex items-center space-x-2">
             <BookOpen className="w-5 h-5 text-indigo-500" />
@@ -370,7 +370,7 @@ export default function App() {
           </section>
         </div>
 
-        <div className="p-6 border-t border-gray-100 bg-white">
+        <div className="p-6 border-t border-gray-100 bg-white no-print">
           <button
             onClick={handleExport}
             disabled={isExporting}
@@ -420,7 +420,7 @@ export default function App() {
           {/* Navigation Arrows */}
           <button 
             onClick={handlePrev}
-            className="absolute left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 md:p-4 bg-white hover:bg-gray-50 rounded-full shadow-lg text-gray-500 hover:text-gray-900 border border-gray-200 z-10 cursor-pointer"
+            className="absolute left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 md:p-4 bg-white hover:bg-gray-50 rounded-full shadow-lg text-gray-500 hover:text-gray-900 border border-gray-200 z-10 cursor-pointer no-print"
             title="上一首"
           >
             <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" />
@@ -428,7 +428,7 @@ export default function App() {
           
           <button 
             onClick={handleNext}
-            className="absolute right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 md:p-4 bg-white hover:bg-gray-50 rounded-full shadow-lg text-gray-500 hover:text-gray-900 border border-gray-200 z-10 cursor-pointer"
+            className="absolute right-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 md:p-4 bg-white hover:bg-gray-50 rounded-full shadow-lg text-gray-500 hover:text-gray-900 border border-gray-200 z-10 cursor-pointer no-print"
             title="下一首"
           >
             <ChevronRight className="w-6 h-6 md:w-8 md:h-8" />

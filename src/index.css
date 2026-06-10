@@ -29,6 +29,10 @@
     visibility: visible;
   }
 
+  .no-print {
+    display: none !important;
+  }
+
   html, body, #root, .min-h-screen, main, .bg-gray-100, .absolute, .relative, .block-print-hide {
     position: static !important;
     overflow: visible !important;
@@ -53,6 +57,7 @@
     max-width: none !important;
     max-height: none !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }

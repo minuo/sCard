@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/sCard/', // ⚠️注意：前后都有斜杠，例如 '/poetry-postcard/'
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
