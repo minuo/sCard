@@ -1,4 +1,4 @@
-import { Poem } from './src/types';
+import { Poem } from './types';
 
 export const poems: Poem[] = [
   {
