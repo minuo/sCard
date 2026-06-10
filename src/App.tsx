@@ -391,12 +391,12 @@ export default function App() {
 
       {/* Main Preview Area */}
       <main className="flex-1 flex flex-col h-screen overflow-hidden group">
-        <header className="p-4 border-b border-gray-200 bg-white md:bg-transparent md:border-b-0 shrink-0 z-20 relative">
+        {/* <header className="p-4 border-b border-gray-200 bg-white md:bg-transparent md:border-b-0 shrink-0 z-20 relative">
           <h2 className="text-xl font-bold flex items-center justify-center space-x-2 text-gray-700 md:hidden">
             <LayoutTemplate className="w-5 h-5" />
             <span>卡片预览</span>
           </h2>
-        </header>
+        </header> */}
 
         <div className="flex-1 bg-gray-100 relative overflow-hidden" ref={containerRef}>
           <div className="absolute inset-0 overflow-y-auto overflow-x-hidden flex justify-center p-4 py-8 md:py-12">

@@ -22,54 +22,83 @@
 }
 
 @media print {
+  /* 隐藏所有内容 */
   body * {
-    visibility: hidden;
+    visibility: hidden !important;
   }
-  #print-area, #print-area * {
-    visibility: visible;
+  
+  /* 只显示卡片内容 */
+  #print-area,
+  #print-area * {
+    visibility: visible !important;
   }
-
-  .no-print {
-    display: none !important;
-  }
-
-  html, body, #root, .min-h-screen, main, .bg-gray-100, .absolute, .relative, .block-print-hide {
-    position: static !important;
-    overflow: visible !important;
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-  }
-
+  
+  /* 确保卡片容器正确显示 */
   #print-area {
-    position: absolute !important;
+    position: fixed !important;
     left: 0 !important;
     top: 0 !important;
-    margin: 0;
-    padding: 0;
     width: 794px !important;
-    height: auto !important;
     min-height: 1123px !important;
-    max-width: none !important;
+    max-width: 794px !important;
     max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
     box-shadow: none !important;
     border-radius: 0 !important;
+    overflow: visible !important;
+    background: white !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-
-  /* Prevent page breaks split horizontally across a single line of poem + pinyin */
-  .break-inside-avoid {
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
+  
+  /* 隐藏所有不需要打印的元素 */
+  .no-print,
+  .block-print-hide,
+  button,
+  input,
+  select,
+  aside,
+  header:not(#print-area *),
+  nav,
+  footer,
+  .navigation,
+  .controls {
+    display: none !important;
+    visibility: hidden !important;
   }
   
+  /* 隐藏装饰性边框线条 */
+  #print-area * {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* 强制卡片显示 */
+  #print-area > div {
+    display: flex !important;
+    visibility: visible !important;
+    border: none !important;
+  }
+  
+  /* 防止分页 */
+  .break-inside-avoid,
+  #print-area,
+  #print-area > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+  }
+  
+  /* 隐藏水墨背景中的装饰性边框 */
+  #print-area .absolute {
+    border: none !important;
+  }
+  
+  /* 页面设置 */
   @page {
-    size: A4;
+    size: A4 portrait;
     margin: 0;
   }
 }
